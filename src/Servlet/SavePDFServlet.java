@@ -22,6 +22,7 @@ public class SavePDFServlet extends HttpServlet {
             Path pdfPath = Files.createTempFile("generated_pdf_" + uniqueId, ".pdf");
             Files.copy(pdfData, pdfPath, StandardCopyOption.REPLACE_EXISTING);
 
+            response.setContentType("text/plain");
             response.getWriter().write(pdfPath.toString());
         }
     }

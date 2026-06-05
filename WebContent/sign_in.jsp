@@ -69,7 +69,7 @@ System.out.println(c);
 						</div>
 						<div class="col-xl-5 col-lg-6 col-md-7">
 							<div class="registration">
-								<form action = "UserLogin.jsp">
+								<form action="UserLogin.jsp" method="post">
 									<h2 class="registration-title">Sign in to Barren</h2>
 									<div class="form-group mt-5">
 										<label class="form-label">Your Email*</label>
@@ -85,7 +85,7 @@ System.out.println(c);
 											<span class="pass-show-eye"><i class="fas fa-eye-slash"></i></span>
 										</div>
 									</div>
-											<button class="main-btn btn-hover w-100 mt-4" type="submit">Sign Up</button>
+											<button class="main-btn btn-hover w-100 mt-4" type="submit">Sign In</button>
 								</form>
 								<div class="divider">
 									<span>or</span>

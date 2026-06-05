@@ -245,8 +245,8 @@
                 // Create a new XMLHttpRequest
                 var xhr = new XMLHttpRequest();
 
-                // Specify the server-side script that handles saving the PDF (replace 'save_pdf.jsp' with the correct URL)
-                xhr.open('POST', 'save_pdf.jsp', true);
+                // Save the generated PDF through the servlet endpoint.
+                xhr.open('POST', 'savePDFServlet', true);
 
                 // Set the request header for the PDF content
                 xhr.setRequestHeader('Content-Type', 'application/pdf');

@@ -68,7 +68,7 @@ System.out.println(c);
 						</div>
 						<div class="col-xl-5 col-lg-6 col-md-7">
 							<div class="registration">
-								<form action ="UserRegister.jsp">
+								<form action="UserRegister.jsp" method="post">
 									<h2 class="registration-title">Sign up to Rishabh</h2>
 									<div class="row mt-3">
 										<div class="col-lg-6 col-md-12">

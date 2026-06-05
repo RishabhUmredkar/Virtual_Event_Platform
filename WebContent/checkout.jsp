@@ -59,6 +59,9 @@
       int quantity = Integer.parseInt(request.getParameter("quantity"));
       Integer id = (Integer) session1.getAttribute("id");
       String email = (String) session.getAttribute("email");
+      Integer existingOrderId = (Integer) session1.getAttribute("orderId");
+      Integer existingEventId = (Integer) session1.getAttribute("eventId");
+      Integer existingQuantity = (Integer) session1.getAttribute("quantity");
       RegisterUser user = new UserDao().getOneUserByEmail(email);
       OnlineEvent event = new Online_Event_Dao().getOneEvent(id);
       int total = quantity * event.getEvent_price();
@@ -67,26 +70,8 @@
       Online_Event_Ticket_Dao ud = new Online_Event_Ticket_Dao();
       System.out.println("ye hai id.............."+id);
                                    
-      // Get a database connection
-      String url = "jdbc:mysql://localhost:3306/Virtual_Event_platform";
-      String uname = "root";
-      String upass = "abc123";
-      String driver = "com.mysql.cj.jdbc.Driver";
-      Class.forName(driver);
-      Connection con = DriverManager.getConnection(url, uname, upass);
-
-      Online_Event_Dao od = new Online_Event_Dao();
-
-      // Get current quantity from the database based on event ID
-      int currentQuantity = od.getCurrentQuantityByEventId(con, id);
-      System.out.print(currentQuantity);
-      System.out.println("ye hai id.............." + id);
-      // Update quantity in the database based on event ID
-      int updatedQuantity = currentQuantity - quantity;
-      od.updateQuantityByEventId(con, id, updatedQuantity);
-
-      // Close the database connection
-      con.close();
+      session1.setAttribute("eventId", id);
+      session1.setAttribute("quantity", quantity);
       %>
 	<header class="header">
 		<div class="header-inner">
@@ -307,8 +292,8 @@
 													<option value="Algeria">Algeria</option>
 													<option value="Argentina">Argentina</option>
 													<option value="Australia" selected="">Australia</option>
-													<option value="Austria">Austria (�sterreich)</option>
-													<option value="Belgium">Belgium (Belgi�)</option>
+													<option value="Austria">Austria (Österreich)</option>
+													<option value="Belgium">Belgium (België)</option>
 													<option value="Bolivia">Bolivia</option>
 													<option value="Brazil">Brazil</option>
 													<option value="Canada">Canada</option>
@@ -516,15 +501,22 @@ OnlineOrderDetails orderDetails = new OnlineOrderDetails(user.getFirst_name(), u
         event.getEvent_description(), event.getEvent_hosting(), event.getEvent_price(), quantity, total);
 System.out.print(orderDetails);
 request.setAttribute("orderDetails", orderDetails);
-//Insert order details into the database
-int orderId = ud.insert(orderDetails);
+int orderId;
+if (existingOrderId != null && existingEventId != null && existingEventId.equals(event.getId()) && existingQuantity != null && existingQuantity.intValue() == quantity) {
+    orderId = existingOrderId;
+} else {
+    orderId = ud.insert(orderDetails);
+    session.setAttribute("orderId", orderId);
+    session.setAttribute("eventId", event.getId());
+    session.setAttribute("quantity", quantity);
+}
 /* out.println("Order ID: " + orderDetails.getId());
  */
 //Print Order ID
 /* out.println("Order ID: " + orderDetails.getId());
  */
 //Store Order ID in Session
-session.setAttribute("orderId", orderDetails.getId());
+session.setAttribute("orderId", orderId);
 %>
 </form>
 <!-- 	user(First Name,Last Name,Email,Address,Country,State,City,pin code,image,event name,event price, date, time,duration description, event hosting , price, total ticket)
@@ -593,7 +585,7 @@ session.setAttribute("orderId", orderDetails.getId());
 				<div class="row">
 					<div class="col-12">
 						<div class="footer-copyright-text">
-							<p class="mb-0">© 2024, <strong>Rishabh</strong>. All rights reserved. Powered by Gambolthemes</p>
+							<p class="mb-0">Â© 2024, <strong>Rishabh</strong>. All rights reserved. Powered by Gambolthemes</p>
 						</div>
 					</div>
 				</div>
