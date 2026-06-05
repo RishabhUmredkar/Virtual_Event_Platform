@@ -282,7 +282,7 @@
     if (searchEvent != null && !searchEvent.isEmpty()) {
         // If event search parameter is provided, get data for that event
         venueEvents = new Venue_Event_Dao().searchEventByName(searchEvent);
-        onlineEvents = (List<OnlineEvent>) (List<?>) new Online_Event_Dao().searchEventByName(searchEvent);
+        onlineEvents = new Online_Event_Dao().searchEventByName(searchEvent);
     } else {
         // If no event search parameter is provided, get all data for both types of events
         venueEvents = new Venue_Event_Dao().getAllEventData();
@@ -300,8 +300,12 @@
     int start = (currentPage - 1) * recordsPerPage;
     int end = Math.min(start + recordsPerPage, totalRecords);
 
-    List<VenueEvent> currentPageVenueData = venueEvents.subList(start, Math.min(end, venueEvents.size()));
-    List<OnlineEvent> currentPageOnlineData = onlineEvents.subList(Math.max(0, start - venueEvents.size()), end - venueEvents.size());
+    int venueStart = Math.min(start, venueEvents.size());
+    int venueEnd = Math.min(end, venueEvents.size());
+    int onlineStart = Math.max(0, start - venueEvents.size());
+    int onlineEnd = Math.max(onlineStart, Math.min(onlineEvents.size(), end - venueEvents.size()));
+    List<VenueEvent> currentPageVenueData = venueEvents.subList(venueStart, venueEnd);
+    List<OnlineEvent> currentPageOnlineData = onlineEvents.subList(onlineStart, onlineEnd);
 %>
 								<div class="tab-pane fade show active" id="all-tab" role="tabpanel">
 								

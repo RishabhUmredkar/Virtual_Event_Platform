@@ -1,42 +1,25 @@
-<%@page import="Dao.UserDao"%>
-<%@page import="Model.RegisterUser"%>
 <%@ page import="javax.servlet.http.Cookie" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ page import="platform.service.UserService" %>
 <%@ page errorPage="Error.jsp" %>
-
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore Events</title>
+    <title>Delete User</title>
 </head>
 <body>
+<%
+    String email = (String) session.getAttribute("email");
+    if (email == null) {
+        response.sendRedirect("sign_up.jsp");
+        return;
+    }
 
-<c:if test="${not empty cookie.email.value}">
-
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Insert title here</title>
-</head>
-<body>
-<% 
-
-int id = Integer.parseInt(request.getParameter("id"));
-String email= request.getParameter("email");
-String pass= request.getParameter("pass");
-
-RegisterUser u =new RegisterUser(id);		
-UserDao ud = new UserDao();
-		ud.delete(id);
-        response.sendRedirect("my_organisation_dashboard_my_user.jsp");
+    int id = Integer.parseInt(request.getParameter("id"));
+    new UserService().deleteUser(id);
+    response.sendRedirect("my_organisation_dashboard_my_user.jsp");
 %>
-Delete User
-
-</c:if>
-	
-<c:if test="${empty cookie.email.value}">
-    <c:redirect url="sign_up.jsp" />
-</c:if>
-
 </body>
 </html>
